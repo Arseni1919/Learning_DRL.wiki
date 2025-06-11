@@ -61,7 +61,7 @@ The MAB problem is a simplified RL problem that is stateless. Through MAB, it is
 
 In this chaper, the authors present the incremental formula to update average reward:
 
-<img src="pics/rl_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_1.png" width="700">
 
 From here, the authors generalise the principle of updating estimates, as in RL we meet those kinds of updates everywhere. And they are mostly of the form:
 
@@ -74,15 +74,15 @@ Dynamic Programming (DP) provides an essential foundation for all RL methods as 
 
 Policy Iteration:
 
-<img src="pics/rl_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_2.png" width="700">
 
 Value Iteration:
 
-<img src="pics/rl_3.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_3.png" width="700">
 
 _Generalized Policy Iteration_ is a general idea of exchanging processes of policy evaluation and policy improvement to reach the best policy eventually:
 
-<img src="pics/rl_4.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_4.png" width="700">
 
 This principal is one of the basic ideas underlying almost all RL approaches. Next, there are discussions of how properly to evaluate policies and to choose the best action, but the basic idea stays the same. To evaluate $\rightarrow$ to improve and to repeat those steps until convergence. 
 
@@ -94,11 +94,11 @@ The idea is to gather experience  and to average out all valuable info and to im
 
 Example 1:
 
-<img src="pics/rl_5.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_5.png" width="700">
 
 Example 2:
 
-<img src="pics/rl_6.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_6.png" width="700">
 
 In this chapter the authors introduced the principle of _Importance Sampling_.
 
@@ -111,29 +111,29 @@ In TD-learning the algorithms use the estimation of subsequent states in order t
 
 Sarsa Algorithm:
 
-<img src="pics/rl_7.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_7.png" width="700">
 
 Q-learning Algorithm:
 
-<img src="pics/rl_8.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_8.png" width="700">
 
 Double Q-learning Algorithm:
 
-<img src="pics/rl_9.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_9.png" width="700">
 
 $n$_-step Bootstrapping_ algorithm example:
 
-<img src="pics/rl_10.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_10.png" width="700">
 
 Model-based tabular algorithm example:
 
-<img src="pics/rl_11.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_11.png" width="700">
 
 ### Dimensions
 
 Here is the picture from the book that summarises the connection between all aforementioned methods and gives general structure of the algorithms' world.
 
-<img src="pics/rl_12.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_12.png" width="700">
 
 ### RL with Approximation
 
@@ -144,7 +144,7 @@ Because of this generalisation issue the learning eventually may become faster t
 
 One of the example algorithms from the book:
 
-<img src="pics/rl_13.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_13.png" width="700">
 
 
 ### Policy Gradient Methods
@@ -162,19 +162,19 @@ A totally new approach at the time. Several advantages to the PG methods:
 
 Policy Gradient Theorem is an important piece of theoretical knowledge that proves that we do not need to know the model of the world to derive gradient for policy.
 
-<img src="pics/rl_14.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_14.png" width="700">
 
 Based on the theorem the basic REINFORCE algorithm was developed.
 Here the algorithm uses value function as a baseline for reducing variance during the training:
 
-<img src="pics/rl_15.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_15.png" width="700">
 
 Although  the REINFORCE method can use value function as a baseline we do not consider it to be _actor-critic_, because its state-value function is used only as a baseline, not as a critic.
 That is, it is not used for bootstrapping - updating the value estimate for a state from the estimated values of subsequent states.
 
 And here is the example for actor-critic from the book:
 
-<img src="pics/rl_17.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_17.png" width="700">
 
 
 
@@ -182,7 +182,7 @@ And here is the example for actor-critic from the book:
 [//]: # (##########################################################)
 [//]: # (##########################################################)
 [//]: # (##########################################################)
-<img src="pics/bg_2.png" width="900">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/bg_2.png" width="900">
 
 ## RL Algorithms 
 [(back to contents)](https://github.com/Arseni1919/Learning_DRL?tab=readme-ov-file#contents)
@@ -207,11 +207,11 @@ To merge Q-learning together with NN into a single algorithm, the authors used t
 
 Gradient:
 
-<img src="pics/dqn2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dqn2.png" width="700">
 
 Pseudo-code:
 
-<img src="pics/dqn1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dqn1.png" width="700">
 
 > Replay Buffer and Target Q network stabilize NNs inside off-policy methods and with that we can use NNs to solve RL tasks.
 
@@ -227,15 +227,15 @@ The paper proves the deterministic policy theorem that claims, it is possible to
 - DPG is a limiting case of SPG when the variance in the stochastic policy approaches 0.
 - SPG integrates both over state and action spaces
 
-<img src="pics/dpg_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dpg_1.png" width="700">
 
 - DPG integrates only over state spaces
 
-<img src="pics/dpg_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dpg_2.png" width="700">
 
 Hence, the update rule in DPG is:
 
-<img src="pics/dpg_3.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dpg_3.png" width="700">
 
 
 **Comparison of DPG with SPG**
@@ -272,7 +272,7 @@ Discussion in [OpenAI | PPO](https://spinningup.openai.com/en/latest/algorithms/
 
 Pseudo-code: 
 
-<img src="pics/trpo_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/trpo_1.png" width="700">
 
 > Do the write step size with the wright constraints on it for policy improvement in on-policy methods, and it will work great.
 
