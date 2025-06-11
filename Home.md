@@ -1,6 +1,4 @@
-<img src="../pics/bg_1.png" width="900">
-
-![](https://github.com/Arseni1919/Learning_DRL/blob/main/pics/bg_1.png)
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/bg_1.png" width="900">
 
 # Learning Deep Reinforcement Learning (DRL) and Multi-Agent DRL
 
