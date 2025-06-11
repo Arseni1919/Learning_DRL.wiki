@@ -1,4 +1,5 @@
 <img src="pics/bg_1.png" width="900">
+![](pics/bg_1.png)
 
 # Learning Deep Reinforcement Learning (DRL) and Multi-Agent DRL
 
