@@ -286,18 +286,18 @@ Pseudo-code:
 The problem this paper solves is the overestimation of action values in DQN.
 The phenomenon is known as _maximisation bias_. A visual toy example:
 
-<img src="pics/double_3.png" width="500">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/double_3.png" width="500">
 
 Overestimation of some states by itself maybe not a problem, and even it sometimes helps for exploration. But if the higher values are not well distributed between actions of higher values are on those actions that we do not need to explore anymore - that is a problem.
 There is a proof of theorem that, in DQN, sets the lower bound for the optimal $Q$ value estimation that is strictly bigger than optimal $V$ value of the state. They are supposed to be equal, btw.
 
 Double DQN replaces target $Y$ of DQN:
 
-<img src="pics/double_1.png" width="500">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/double_1.png" width="500">
 
 with the following target $Y$:
 
-<img src="pics/double_2.png" width="500">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/double_2.png" width="500">
 
 The idea behind the Double Q trick is very simple and elegant and it is a play of estimates:
 
@@ -320,12 +320,12 @@ $E[Q(argmax_aQ'(a))] = E[Q]$ - unbiased
 In this paper, the authors showed a nice trick to change the structure of the NNs inside already existing DRL algorithms, that provides better results.
 They separated the $Q$-network from a single stream that outputs a value per each action to two separate streams for the $V$ part (state value) and $A$ parts (advantage values for every action). The illustration of the idea is presented here:
 
-<img src="pics/dueling_dqn_1.png" width="500">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dueling_dqn_1.png" width="500">
 
 The question is how to combine the two outputs to get the required $Q$ value at the end. The naive approach to sum the $V$ and $A$ parts does not work. The authors say that this way the effect of separation cancels out.
 So the alternative is to subtract from the advantage values the maximum $A$ value or.. the average of $A$ values as here:
 
-<img src="pics/dueling_dqn_2.png" width="500">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dueling_dqn_2.png" width="500">
 
 Note that $Q(s, a*) = V(s,a*)$ and $A(s, a*) = 0$, where $a*$ is the best action. That's why the formula makes sense.
 
@@ -347,11 +347,11 @@ This change accelerates learning drastically.
 So the core idea is that the actor-critic methods incorporate $V$ function into the estimation of values states themselves.
 The simplest example from the Sutton's book:
 
-<img src="pics/ac_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/ac_1.png" width="700">
 
 The full pseudo-code with the use of NNs:
 
-<img src="pics/valina_policy_gradient.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/valina_policy_gradient.png" width="700">
 
 > Policy gradient methods are great. They even better when we use bootstrap and $V$ state-value functions as a baseline. Here is the algorithm that uses NN in the approach as well.
 
@@ -373,7 +373,7 @@ The tricks are:
 
 The full pseudo-code:
 
-<img src="pics/ddpg_v2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/ddpg_v2.png" width="700">
 
 > Several nice tricks to adapt NNs for the DPG algorithm such as: replay buffer, target $Q$ nets, batch normalisation, and exploration policy.
 
@@ -386,11 +386,11 @@ The idea of GAE is to implement $TD(\lambda)$ ideas on the advantage values inst
 As in $TD(\lambda)$, GAE helps to balance between variance and bias of advantage values. 
 Here is the formulation of GAE:
 
-<img src="pics/gae_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/gae_1.png" width="700">
 
-<img src="pics/gae_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/gae_2.png" width="700">
 
-<img src="pics/gae_3.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/gae_3.png" width="700">
 
 The usage of GAE is primarily in policy optimization algorithms (PPO, TRPO, etc.) to reduce variance without adding to much bias.
 
@@ -406,7 +406,7 @@ Basically, PPO is a simplified version of the TRPO algorithm that is much easier
 
 The most important formula is the _surrogate_ objective of PPO:
 
-<img src="pics/ppo_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/ppo_1.png" width="700">
 
 The final objective is a **lower bound** of the unclipped objective:
 - if the value is very low, it will take $-rA$
@@ -416,7 +416,7 @@ The final objective is a **lower bound** of the unclipped objective:
 
 Pseudo-code:
 
-<img src="pics/ppo_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/ppo_2.png" width="700">
 
 In the paper, they compared different variations of surrogate functions but found that the aforementioned is the best one.
 Unfortunately, no discussion about why this choice of objective is logical provided in the paper.
@@ -463,7 +463,7 @@ $$ E[Q_{\theta}(s, \pi_{approx}(s))]  \geq E[Q^{\pi}(s, \pi_{approx}(s))]. \squa
 
 The authors solve the bias problem with the following target update of the Clipped Double Q-learning algorithm:
 
-<img src="pics/td3_1.png" width="400">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/td3_1.png" width="400">
 
 - The idea is that even if values are underestimated they will not propagate through NN like the overestimated values.
 - Minimum operator prefers states with lower variance. Less variance, less differences between two Q functions.
@@ -476,7 +476,7 @@ $$ a \leftarrow \pi_{\phi}(s) + \epsilon, \: \epsilon \sim clip(N(0, \sigma), -c
 
 Pseudo-code:
 
-<img src="pics/td3_v2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/td3_v2.png" width="700">
 
 In short, they took DDPG and:
 - Added a new critic NN
@@ -512,11 +512,11 @@ This paper presents the _maximum-entropy RL_ framework.
 The main principle of this framework: **to succeed at the task while acting as randomly as possible**.
 The objective of the maximum-entropy RL is:
 
-<img src="pics/sac_1.png" width="300">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/sac_1.png" width="300">
 
 For discounted case:
 
-<img src="pics/sac_2.png" width="500">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/sac_2.png" width="500">
 
 The conventional RL objective can be recovered if $\alpha=0$.
 The advantages of the new objective are:
@@ -525,11 +525,11 @@ The advantages of the new objective are:
 
 In order to derive the gradient for the policy network, the authors first used KL divergence to build the following estimator:
 
-<img src="pics/sac_3.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/sac_3.png" width="700">
 
 Then, they used the reparametrization trick to simplify the gradient propagation and to reduce the sampling from it completely:
 
-<img src="pics/sac_4.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/sac_4.png" width="700">
 
 **Reparametrization Trick**:
 The idea is as follows. You can sample a random variable from the parametrized distribution, let's say $a \sim N(\mu, \sigma)$, or to simple sample $\epsilon \sim N(0, 1)$ nad to apply the transformation $a = \mu + \sigma\epsilon$. In the second case, there is no need to calculate gradient for the distribution.
@@ -538,7 +538,7 @@ The authors also used the findings of TD3 algorithm, and used the min of two $Q$
 
 Pseudo-code:
 
-<img src="pics/sac_v2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/sac_v2.png" width="700">
 
 So, SAC:
 - Uses entropy inside its $Q$ functions to improve exploration
@@ -570,7 +570,7 @@ From my impression, the model of the world is the most critical part. If you can
 
 The overall schema of DreamerV3:
 
-<img src="pics/dreamerv3_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dreamerv3_1.png" width="700">
 
 A perfect example for a paper that has a highly complex algorithm, but described lightly. After reading the paper you actually ending up with a feeling that you are smart and not stupid. And the code is open.
 
@@ -579,7 +579,7 @@ A perfect example for a paper that has a highly complex algorithm, but described
 
 ### RL Algorithms Interconnections
 
-<img src="pics/rl_history.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/rl_history.png" width="700">
 
 --- 
 
@@ -587,7 +587,7 @@ A perfect example for a paper that has a highly complex algorithm, but described
 [//]: # (##########################################################)
 [//]: # (##########################################################)
 [//]: # (##########################################################)
-<img src="pics/bg_3.png" width="900">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/bg_3.png" width="900">
 
 ## MARL Algorithms
 [(back to contents)](https://github.com/Arseni1919/Learning_DRL?tab=readme-ov-file#contents)
@@ -627,11 +627,11 @@ So any logical value decomposition solves the issue; they chose a summation. Oth
 
 The $Q$ function is created as follows:
 
-<img src="pics/vdn_q_function.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/vdn_q_function.png" width="700">
 
 Basic architecture:
 
-<img src="pics/vdn_basic_arc.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/vdn_basic_arc.png" width="700">
 
 > Use additive common $Q$ function to efficiently decompose individual q values.
 
@@ -650,12 +650,12 @@ Three main ideas of the COMA algorithm:
 The idea of _counterfactual baseline_ is what is beautiful in this paper.
 Once again, as we said in the VDN part, the credit assignment is tricky in MARL. So one way to solve it, as COMA suggests, is to subtract from $Q_{tot}$ given agent's specific action $u^{a}$ the $Q_{tot}$ value where agent uses some other action $u^{'a}$. The formula is as follows:
 
-<img src="pics/coma_2.png" width="300">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/coma_2.png" width="300">
 
 Then, COMA suggests a cleaver and simple architecture of the NN to efficiently get all the necessary values fast to calculate all these counterfactual baselines for every agent.
 The architecture:
 
-<img src="pics/coma_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/coma_1.png" width="700">
 
 One of the baseline algorithms they used is Independent Actor-Critic (IAC) algorithm, that is just to use the same NN for actor and for critic for all agents but pretend that the learning is decentralized (the updates of the NNs are conditioned only on the local action-observation history of each agent).
 COMA can also use external state of the environment in the learning stage.
@@ -676,17 +676,17 @@ The authors structurally enforce that the joint-action value is monotonic in the
 
 In simple terms, the authors claim that for consistency of local $Q_i$ values with the big $Q_{tot}$ value, it is sufficient to ensure that global _argmax_ yields the same result as local _argmax_ operations:
 
-<img src="pics/qmix_2.png" width="300">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qmix_2.png" width="300">
 
 The paper claims that this type of requirement makes $Q_{tot}$ "trivially" tractable. Why it's so trivial, idk.
 Though VDN is sufficient to satisfy the aforementioned requirement, QMIX is open to a larger set of policies. Monotonicity can be enforced through a following constraint:
 
-<img src="pics/qmix_3.png" width="300">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qmix_3.png" width="300">
 
 So that is why in the mixing part of the framework you can see that the values are in absolute terms for weights (not for biases).
 The graphical representation of QMIX NNs:
 
-<img src="pics/qmix_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qmix_1.png" width="700">
 
 Monotonicity here, as far as I understand, is the fact that if I remove any agent from constraint the  $Q_{tot}$ function will necessarily or decrease or at list remain the same.
 
@@ -696,7 +696,7 @@ QMIX also might use external state of the environment.
 The QMIX may represent monotonic value function but is unable to present non-monotonic payoff functions. Intuitively, any value function for which agent's best action depends on the action of any other agent at the same time step cannot be factorised appropriately by QMIX.
 An example for both types of functions:
 
-<img src="pics/qmix_4.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qmix_4.png" width="700">
 
 > If the rewards are monotonic, every new agent only adds the value, then QMIX works well.
 
@@ -713,24 +713,24 @@ QTRAN is a new factorization method for MARL, which is free from such structural
 
 The authors that to preserve the property described in the QMIX section:
 
-<img src="pics/qmix_2.png" width="300">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qmix_2.png" width="300">
 
 Also known as Individual-Global-Max (IGM) property.
 it is possible to construct factorization and to preserve _IGM_ with even less restrictive constraints. It is sufficient to make sure that the sum of optimal $Q_i$ functions is equal to the optimal $Q_{tot}$:
 
-<img src="pics/qtran_4.png" width="300">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qtran_4.png" width="300">
 
 A toy example where QTRAN is better than VDN and QMix:
 
-<img src="pics/qtran_toy_example.png" width="400">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qtran_toy_example.png" width="400">
 
 The architecture of QTRAN is as follows: 
 
-<img src="pics/qtran.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qtran.png" width="700">
 
 Pseudocode: 
 
-<img src="pics/qtran_pseudocode.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qtran_pseudocode.png" width="700">
 
 The algorithm is complex but has same nice theoretical properties.
 
@@ -743,11 +743,11 @@ The algorithm is complex but has same nice theoretical properties.
 - Code: ~
 
 Though, I do not understand the full details of the approach, I try here to describe the general idea of the paper. MAVEN introduces additional tricks to QMIX that allows it to use some latent space to coordinate agents better and to align their choices. The overall schema is:
-<img src="pics/maven_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/maven_2.png" width="700">
 
 Pseudo-code:
 
-<img src="pics/maven_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/maven_1.png" width="700">
 
 > Use latent space for more coordination in QMIX.
 
@@ -768,15 +768,15 @@ DGN consists of three types of modules:
 The local observation $o^h_i$ is encoded into a feature vector $h^{'t}_i$ by MLP for low-dimensional input or CNN for visual input. The convolutional layer integrates the feature vectors in the local region (including node $i$ and its neighbors $B_i$) and generates the latent feature vector $h^{'t}_i$. By stacking more convolutional layers, the receptive field of an agent gradually grows, where more information is gathered, and thus the scope of cooperation can also increase.
 The overview of three modules of DGN:
 
-<img src="pics/dgn.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dgn.png" width="700">
 
 Computational layer (relation kernel):
 
-<img src="pics/dgn2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dgn2.png" width="700">
 
 Temporal relation regularization:
 
-<img src="pics/dgn3.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/dgn3.png" width="700">
 
 The main trick here is the very construction of the NN arrangement which forces agents to cooperate only with their neighbour circle. And its changing adjacency matrices allows dynamic interaction when agents can move and change neighbours all the time.
 
@@ -793,7 +793,7 @@ The network parameters $φ, θ$ are shared across critics, and actors, respectiv
 The authors also add an entropy regularization term to the final policy loss.
 For each agent, the overall learning loss becomes:
 
-<img src="pics/ippo_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/ippo_1.png" width="700">
 
 The architecture is three `conv1d` layers and two MLP layers.
 
@@ -814,7 +814,7 @@ The idea is that this concept will allow to agents to specialize in their specif
 The authors define three properties that are important for every role: (1) it needs to be dynamic to the changes of an env; (2) it needs to identifiable, i.e. to be temporary stable, so that the behaviour is consistent with time; (3) it needs to be specialized so that different robots can identify each other's roles and to be able to learn from agents with similar roles.
 So the ROMA works as follows (plus-minus): it encodes the trajectory into role, composes the loss for _identifiable_ property. Then, it computes the loss for _specialized_ property. Then, it uses the QMIX loss for the $Q_{tot}$. After the reword is generated the gradients propagate back.
 
-<img src="pics/roma_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/roma_1.png" width="700">
 
 The method achieved SOTA results on the SMAC benchmark.
 The disadvantage is that the method is relatively complicated. There are 5 learnable different NNs, the loss function is complex, and there are many parameters. Maybe that is why ROMA is not used as a benchmark in the papers that came afterword.
@@ -835,11 +835,11 @@ Their trick is that there is a separate $Q_i$ function for every agent $i$. And 
 Another trick for competitive environments is to preserve several policies for every agent and to switch between them randomly during both the training and the execution.
 The schema of the algorithms is in the following pic:
 
-<img src="pics/maddpg_1.png" width="400">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/maddpg_1.png" width="400">
 
 The pseudo-code of MADDPG is as follows:
 
-<img src="pics/maddpg_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/maddpg_2.png" width="700">
 
 The paper presented no theoretical guarantees.
 A really well-written paper, I should say.
@@ -855,16 +855,16 @@ A really well-written paper, I should say.
 This paper generalizes the VDN, QMIX, and QTRAN findings. They all use some combination of $Q_i$ values to compose the $Q_{tot}$ function.
 The Qatten paper generalizes the idea in the following Theorem:
 
-<img src="pics/Qatten_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/Qatten_1.png" width="700">
 
 Basically, it says that, given every state $s$, there are some linear combinations of $Q$ values that properly describe $Q_{tot}$.
 Then they presented the approximation for this ideal$Q_{tot}$ in order to construct an algorithm: 
 
-<img src="pics/Qatten_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/Qatten_2.png" width="700">
 
 An the overall algorithm schema is presented here:
 
-<img src="pics/Qatten_3.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/Qatten_3.png" width="700">
 
 The achieved SOTA results at the time. They used multi-head attention as the ultimate approximator for the $\lambda$ values, referring to this paper: ["ARE TRANSFORMERS UNIVERSAL APPROXIMATORS OF SEQUENCE-TO-SEQUENCE FUNCTIONS?" (ICLR, 2020)](https://arxiv.org/pdf/1912.10077).
 The details of the formulas are hard to track, unfortunately.
@@ -883,7 +883,7 @@ Not only that, the paper also took inspiration from "Qatten" paper to combine th
 
 The overall flow of the algorithm is here: 
 
-<img src="pics/qplex_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/qplex_1.png" width="700">
 
 The bad news, once again as in "Qatten" paper, the approach is complex and it is hard to fully understand the theoretical strength of the paper.
 
@@ -910,7 +910,7 @@ When the authors implemented MAPPO, they wanted to point out the following 5 mai
 
 The pseudo-code from the paper:
 
-<img src="pics/mappo_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/mappo_1.png" width="700">
 
 > Take PPO, make a centrilised $Q$ function and use some tricks to get the result.
 
@@ -927,7 +927,7 @@ Once again, the problem, imo, is that the approach, though achieves SOTA results
 
 Here is the general structure of Belief-PPO:
 
-<img src="pics/belief_ppo_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/belief_ppo_1.png" width="700">
 
 > If you fully decentralised, build beliefs about agents around you.
 
@@ -967,9 +967,9 @@ The additional nice advantage is that with SHAQ we have some explainability of t
 
 Pseudo-code: 
 
-<img src="pics/shaq_1.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/shaq_1.png" width="700">
 
-<img src="pics/shaq_2.png" width="700">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/shaq_2.png" width="700">
 
 As you can see the implementation is also not so simple. At list, they have code to play with in GitHub.
 
@@ -990,7 +990,7 @@ As you can see the implementation is also not so simple. At list, they have code
 [//]: # (##########################################################)
 [//]: # (##########################################################)
 [//]: # (##########################################################)
-<img src="pics/bg_4.png" width="900">
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/bg_4.png" width="900">
 
 ## Environments & Frameworks
 [(back to contents)](https://github.com/Arseni1919/Learning_DRL?tab=readme-ov-file#contents)
@@ -1159,7 +1159,7 @@ if __name__ == '__main__':
 [//]: # (##########################################################)
 [//]: # (##########################################################)
 
-<img src="pics/bg_4.png" width="900"> 
+<img src="https://github.com/Arseni1919/Learning_DRL/blob/main/pics/bg_4.png" width="900"> 
 
 ## Credits
 [(back to contents)](https://github.com/Arseni1919/Learning_DRL?tab=readme-ov-file#contents)
